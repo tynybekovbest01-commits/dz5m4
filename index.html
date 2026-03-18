@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Pet API</title>
+</head>
+<body>
+
+<h2>Pet Info</h2>
+<div id="pet"></div>
+<script>
+
+    fetch("https://petstore3.swagger.io/api/v3/pet/1")
+.then(res => res.json())
+.then(data => {
+    document.getElementById("pet").innerHTML = `
+        <p>ID: ${data.id}</p>
+        <p>Name: ${data.name}</p>
+        <p>Status: ${data.status}</p>
+    `;
+});
+</script>
+
+
+<script src="./main.js"></script>
+</body>
+</html>
